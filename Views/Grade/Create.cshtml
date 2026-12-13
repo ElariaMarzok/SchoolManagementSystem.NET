@@ -1,0 +1,55 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model Mini_School.Models.Grade
+
+@{
+    ViewData["Title"] = "Create Grade";
+}
+
+<div class="container mt-5">
+
+    <div class="school-page-header">
+        <h2>
+            <i class="bi bi-mortarboard-fill"></i>
+            Add New Grade
+        </h2>
+        <p>Enter the academic grade information below.</p>
+    </div>
+
+    <div class="school-card">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label fw-semibold">
+                    Grade Name
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control school-input"
+                       placeholder="Enter grade name..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-school px-4">
+                    <i class="bi bi-check-circle"></i>
+                    Save Grade
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary px-4">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

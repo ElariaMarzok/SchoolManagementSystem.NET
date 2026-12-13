@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Mini_School.Models;
 using System.Diagnostics;
 
 namespace Mini_School.Controllers
 {
+    [Authorize(Roles = "Admin") ]
     public class HomeController : Controller
     {
         public IActionResult Index()

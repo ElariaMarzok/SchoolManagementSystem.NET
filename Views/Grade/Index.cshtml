@@ -1,0 +1,75 @@
+﻿
+@model IEnumerable<Mini_School.Models.Grade>
+
+@{
+    ViewData["Title"] = "Grades";
+    int index = 1;
+}
+
+<div class="container mt-5">
+
+    <div class="school-page-header">
+        <h2>
+            <i class="bi bi-mortarboard-fill"></i>
+            Grades Management
+        </h2>
+        <p>Manage your school's academic grades.</p>
+    </div>
+
+    <div class="school-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="school-section-title">All Grades</h5>
+
+            <a asp-action="Create" class="btn btn-school">
+                <i class="bi bi-plus-circle"></i>
+                Add New Grade
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table school-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>**</th>
+                        <th>Grade Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var grade in Model)
+                    {
+                        <tr>
+                            <td>@index</td>
+                            <td class="fw-semibold">@grade.Name</td>
+                            <td>
+                                <a asp-action="Update"
+                                   asp-route-id="@grade.Id"
+                                   class="btn btn-edit btn-sm">
+                                    Edit
+                                </a>
+
+                                <form asp-action="DeleteConfirmed"
+                                      asp-route-id="@grade.Id"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="btn btn-delete btn-sm"
+                                            onclick="return confirm('Are you sure you want to delete this Grade?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        index++;
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,392 @@
+@* @page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<h1>@ViewData["Title"]</h1>
+<div class="row">
+    <div class="col-md-4">
+        <section>
+            <form id="account" method="post">
+                <h2>Use a local account to log in.</h2>
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password" class="form-label">Password</label>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="checkbox mb-3">
+                    <label asp-for="Input.RememberMe" class="form-label">
+                        <input class="form-check-input" asp-for="Input.RememberMe" />
+                        @Html.DisplayNameFor(m => m.Input.RememberMe)
+                    </label>
+                </div>
+                <div>
+                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+                </div>
+                <div>
+                    <p>
+                        <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+                    </p>
+                    <p>
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
+                    </p>
+                    <p>
+                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
+                    </p>
+                </div>
+            </form>
+        </section>
+    </div>
+    <div class="col-md-6 col-md-offset-2">
+        <section>
+            <h3>Use another service to log in.</h3>
+            <hr />
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                    <div>
+                        <p>
+                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
+                            about setting up this ASP.NET application to support logging in via external services</a>.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                }
+                            </p>
+                        </div>
+                    </form>
+                }
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+
+
+
+
+
+
+
+
+
+
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    .school-login {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+        background: #f1f5f9;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 1000px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    .school-info {
+        background: #172554;
+        color: white;
+        padding: 55px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .school-logo {
+        font-size: 55px;
+        margin-bottom: 25px;
+    }
+
+    .school-info h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .school-info p {
+        color: #cbd5e1;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+
+    .school-decoration {
+        margin-top: 35px;
+        padding: 15px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 12px;
+        color: #fbbf24;
+    }
+
+    .login-form {
+        padding: 45px 40px;
+    }
+
+    .login-form h2 {
+        color: #172554;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .form-description {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .login-form .form-control {
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+    }
+
+    .login-form .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .login-btn {
+        background: #1d4ed8;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .login-btn:hover {
+        background: #172554;
+        color: white;
+    }
+
+    .login-links {
+        margin-top: 22px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .login-links a {
+        color: #1d4ed8;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-links a:hover {
+        text-decoration: underline;
+    }
+
+    .external-login {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .external-login h3 {
+        color: #172554;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .external-btn {
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        color: #172554;
+        background: white;
+        padding: 9px 18px;
+        margin: 5px;
+    }
+
+    .external-btn:hover {
+        background: #eff6ff;
+    }
+
+    @@media (max-width: 768px) {
+        .login-card {
+            grid-template-columns: 1fr;
+        }
+
+        .school-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .school-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .school-info h2 {
+            font-size: 24px;
+        }
+
+        .login-form {
+            padding: 30px 22px;
+        }
+    }
+</style>
+
+<div class="school-login">
+    <div class="login-card">
+
+        <div class="school-info">
+            <div class="school-logo">🎓</div>
+
+            <h2>Mini School</h2>
+
+            <p>
+                Welcome back to our school community!
+                Log in to access your account and stay
+                connected with your educational journey.
+            </p>
+
+            <div class="school-decoration">
+                ✦ Learn Today, Lead Tomorrow
+            </div>
+        </div>
+
+        <div class="login-form">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="form-description">
+                Please enter your account details to continue.
+            </p>
+
+            <form id="account" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email"
+                           class="form-label">Email Address</label>
+
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Password"
+                           class="form-label">Password</label>
+
+                    <input asp-for="Input.Password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Enter your password" />
+
+                    <span asp-validation-for="Input.Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               asp-for="Input.RememberMe" />
+
+                        <label asp-for="Input.RememberMe"
+                               class="form-check-label">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <a asp-page="./ForgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button id="login-submit"
+                        type="submit"
+                        class="btn login-btn w-100">
+                    Login to My Account
+                </button>
+
+            </form>
+
+            <div class="login-links">
+                Don't have an account?
+                <a asp-page="./Register"
+                   asp-route-returnUrl="@Model.ReturnUrl">
+                    Create Account
+                </a>
+            </div>
+
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <div class="external-login">
+
+                    <h3>Or login using</h3>
+
+                    <form id="external-account"
+                          asp-page="./ExternalLogin"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit"
+                                    class="external-btn"
+                                    name="provider"
+                                    value="@provider.Name">
+                                @provider.DisplayName
+                            </button>
+                        }
+
+                    </form>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

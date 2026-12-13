@@ -1,31 +1,175 @@
-html {
-  font-size: 14px;
-}
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+/* School Theme */
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --school-primary: #142D4E;
+    --school-secondary: #1D5D9B;
+    --school-background: #F1F5F9;
+    --school-text: #334155;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--school-background);
+    color: var(--school-text);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Page Header */
+.school-page-header {
+    color: var(--school-primary);
+    margin-bottom: 25px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    .school-page-header h2 {
+        font-weight: 700;
+    }
+
+/* Main Card */
+.school-card {
+    background: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(20, 45, 78, 0.08);
 }
+
+/* Buttons */
+.btn-school {
+    background-color: var(--school-secondary);
+    color: white;
+    border: none;
+}
+
+    .btn-school:hover {
+        background-color: var(--school-primary);
+        color: white;
+    }
+
+/* Table */
+.school-table thead {
+    background-color: var(--school-primary);
+    color: white;
+}
+
+.school-table th,
+.school-table td {
+    padding: 14px;
+    vertical-align: middle;
+}
+
+.school-table {
+    background-color: white;
+}
+
+/* Form Inputs */
+.school-input {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+    .school-input:focus {
+        border-color: var(--school-secondary);
+        box-shadow: 0 0 0 0.2rem rgba(29, 93, 155, 0.15);
+    }
+
+
+
+
+/* Grades Management */
+
+.school-page-header h2 {
+    color: #142D4E;
+    font-weight: 700;
+}
+
+.school-page-header p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.school-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(20, 45, 78, 0.08);
+}
+
+.school-section-title {
+    color: #142D4E;
+    font-weight: 700;
+}
+
+.school-table {
+    margin-bottom: 0;
+}
+
+    .school-table thead th {
+        background-color: #142D4E;
+        color: white;
+        padding: 15px;
+        border: none;
+    }
+
+    .school-table tbody td {
+        padding: 15px;
+        color: #334155;
+    }
+
+    .school-table tbody tr:hover {
+        background-color: #EFF6FF;
+    }
+
+.btn-school {
+    background-color: #1D5D9B;
+    color: white;
+    border-radius: 7px;
+}
+
+    .btn-school:hover {
+        background-color: #142D4E;
+        color: white;
+    }
+
+.btn-edit {
+    background-color: #E8F1FA;
+    color: #1D5D9B;
+    border: 1px solid #C5D9ED;
+}
+
+    .btn-edit:hover {
+        background-color: #1D5D9B;
+        color: white;
+    }
+
+.btn-delete {
+    background-color: #FCEBEC;
+    color: #B42332;
+    border: 1px solid #F3C5CA;
+}
+
+    .btn-delete:hover {
+        background-color: #B42332;
+        color: white;
+    }
+
+
+
+
+
+.school-footer {
+    position: static !important;
+    width: 100%;
+    margin-top: auto;
+    padding: 20px 0;
+    background-color: #142D4E;
+    color: white;
+    flex-shrink: 0;
+}
+
+    .school-footer a {
+        color: #93C5FD;
+        text-decoration: none;
+    }
+
+        .school-footer a:hover {
+            text-decoration: underline;
+        }
