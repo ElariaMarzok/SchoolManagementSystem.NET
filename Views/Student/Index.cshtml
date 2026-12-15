@@ -1,0 +1,88 @@
+﻿
+@model IEnumerable<Mini_School.Models.Student>
+
+@{
+    ViewData["Title"] = "Student";
+ 
+}
+
+<div class="container mt-5">
+
+    <div class="school-page-header">
+        <h2>
+            <i class="bi bi-mortarboard-fill"></i>
+            Student Management
+        </h2>
+        <p>Manage your school's academic Student.</p>
+    </div>
+
+    <div class="school-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="school-section-title">All Student</h5>
+
+            <a asp-action="Create" class="btn btn-school">
+                <i class="bi bi-plus-circle"></i>
+                Add New Student
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table school-table align-middle">
+
+                <thead>
+                    <tr>
+
+                        <th>StudentCode</th>
+                        <th>Name</th>
+                        <th>DateOfBirth</th>
+                        <th>Gender</th>
+                        <th>ParentName</th>
+                        <th>ParentNumber</th>
+                        <th>Address</th>
+                        <td >Action</td>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@student.StudentCode</td>
+                            <td class="fw-semibold">@student.Name</td>
+                            <td class="fw-semibold">@student.DateOfBirth</td>
+                            <td class="fw-semibold">@student.Gender</td>
+                            <td class="fw-semibold">@student.ParentName</td>
+                            <td class="fw-semibold">@student.ParentNumber </td>
+                            <td class="fw-semibold">@student.Address</td>
+                       
+                            <td>
+                                <a asp-action="Update"
+                                   asp-route-id="@student.Id"
+                                   class="btn btn-edit btn-sm">
+                                    Edit
+                                </a>
+
+                                <form asp-action="DeleteConfirmed"
+                                      asp-route-id="@student.Id"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="btn btn-delete btn-sm"
+                                            onclick="return confirm('Are you sure you want to delete this Grade?');">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>

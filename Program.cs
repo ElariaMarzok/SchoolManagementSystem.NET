@@ -42,7 +42,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 //    typeof(GenaricRepositories<>)
 //);
 
+
 builder.Services.AddScoped<IGradeRepository , GradeRepository>();
+builder.Services.AddScoped<IClassRepository , ClassRepository>();
+builder.Services.AddScoped<IStudentRepository , StudentRepository>();
+
 
 var app = builder.Build();
 

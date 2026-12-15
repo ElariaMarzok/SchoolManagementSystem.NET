@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace Mini_School.Models
 {
@@ -9,10 +10,14 @@ namespace Mini_School.Models
         [Required, MaxLength(50)]
         public string Name { get; set; } = string.Empty;
         public int GradeId { get; set; }
-        public Grade Grade { get; set; }
 
-        public ICollection<Student> Students { get; set; } = new List<Student>(); 
-        public ICollection<TeacherClasses> TeacherClasses { get; set; }
+        //هي فقط بتمنع الـ Validation من فحص الـ Navigation Property.
+        [ValidateNever]
+        public Grade? Grade { get; set; }
+
+
+        public ICollection<Student> Students { get; set; } = new List<Student>();
+        public ICollection<TeacherClasses> TeacherClasses { get; set; } = new List<TeacherClasses>();
  
 
 

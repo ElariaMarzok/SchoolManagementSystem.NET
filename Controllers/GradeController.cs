@@ -84,16 +84,18 @@ namespace Mini_School.Controllers
         [HttpPost]
         public IActionResult DeleteConfirmed(int id)
         {
-var grade = _gradeRepo.Get(id);
+            var grade = _gradeRepo.Get(id);
 
-if (grade == null) 
-    return NotFound();
+            if (grade == null) 
+            return NotFound();
 
-_gradeRepo.Delete(grade);
+            _gradeRepo.Delete(grade);
 
             return RedirectToAction(nameof(Index));
 
            
         }
+
+
     }
 }

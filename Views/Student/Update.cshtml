@@ -1,0 +1,151 @@
+﻿
+@model Mini_School.Models.Student
+
+@{
+    ViewData["Title"] = "Update Student";
+}
+
+<div class="school-page-header mb-4">
+    <h2>Update Student</h2>
+    <p>Edit student information.</p>
+</div>
+
+<div class="school-card p-4">
+
+    <form asp-action="Update" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="StudentCode" class="form-label"></label>
+            <input asp-for="StudentCode" class="form-control school-input" />
+            <span asp-validation-for="StudentCode" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control school-input" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateOfBirth" class="form-label"></label>
+            <input asp-for="DateOfBirth"
+                   type="date"
+                   class="form-control school-input" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label"></label>
+            <select asp-for="Gender"
+                    asp-items="ViewBag.Genders"
+                    class="form-select">
+                <option value="">-- Select Gender --</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ParentName" class="form-label"></label>
+            <input asp-for="ParentName" class="form-control school-input" />
+            <span asp-validation-for="ParentName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ParentNumber" class="form-label"></label>
+            <input asp-for="ParentNumber" class="form-control school-input" />
+            <span asp-validation-for="ParentNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <textarea asp-for="Address" class="form-control school-input"></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="GradeId" class="form-label">Grade</label>
+
+            <select id="GradeId"
+                    name="gradeId"
+                    asp-items="ViewBag.Grades"
+                    class="form-select">
+                <option value="">-- Select Grade --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ClassId" class="form-label">Class</label>
+
+            <select asp-for="ClassId"
+                    id="ClassId"
+                    asp-items="ViewBag.Classes"
+                    class="form-select">
+                <option value="">-- Select Class --</option>
+            </select>
+
+            <span asp-validation-for="ClassId" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-school">
+                Save Changes
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("GradeId").addEventListener("change", function () {
+
+            const gradeId = this.value;
+            const classDropdown = document.getElementById("ClassId");
+
+            classDropdown.innerHTML =
+                '<option value="">-- Select Class --</option>';
+
+            classDropdown.disabled = true;
+
+            if (!gradeId) {
+                return;
+            }
+
+            fetch(`/Student/GetClassesByGrade?gradeId=${gradeId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Could not load classes.");
+                    }
+
+                    return response.json();
+                })
+                .then(classes => {
+
+                    classes.forEach(classItem => {
+
+                        const option = document.createElement("option");
+
+                        option.value = classItem.id;
+                        option.text = classItem.name;
+
+                        classDropdown.appendChild(option);
+                    });
+
+                    classDropdown.disabled = false;
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+        });
+    </script>
+}

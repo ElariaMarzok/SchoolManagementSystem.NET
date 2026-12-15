@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Mini_School.Models.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace Mini_School.Models
 {
@@ -13,7 +14,6 @@ namespace Mini_School.Models
         public string Name { get; set; }
         public DateOnly DateOfBirth { get; set; }
 
-        [MaxLength(10)]
         public Gender Gender { get; set; } 
 
         [MaxLength(20)]
@@ -26,7 +26,9 @@ namespace Mini_School.Models
 
 
         public int ClassId { get; set; }
-        public Class Class { get; set; }
+
+        [ValidateNever]
+        public Class? Class { get; set; }
 
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
