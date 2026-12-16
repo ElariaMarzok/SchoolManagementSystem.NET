@@ -9,7 +9,14 @@ namespace Mini_School.Repositories
         public StudentRepository(SchoolDbContext context) : base(context) 
         { 
 
+        }
 
+        //بتاخد رقم الفصل وبترجع الطلاب الي ف الفصل ده 
+        public IEnumerable<Student> GetByClassId(int classId)
+        {
+            return _context.Students
+                .Where(s => s.Id == classId)
+                .ToList();
         }
     }
 }

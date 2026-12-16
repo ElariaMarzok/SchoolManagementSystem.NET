@@ -1,0 +1,308 @@
+﻿
+@{
+    ViewData["Title"] = "Daily Attendance";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Daily Attendance</h2>
+
+    @* //view the History Attendance // *@
+    <a asp-controller="Attendance"
+   asp-action="History"
+   class="btn btn-outline-primary mb-3">
+    Attendance History
+</a>
+
+    <div class="card shadow-sm p-4">
+
+        <div class="row">
+
+            <!-- Date -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Date</label>
+
+                <input type="date"
+                       id="AttendanceDate"
+                       class="form-control"
+                       value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+
+            <!-- Grade -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Grade</label>
+
+                <select id="GradeId" class="form-select">
+
+                    <option value="">-- Select Grade --</option>
+
+                    @foreach (var grade in ViewBag.Grades)
+                    {
+                        <option value="@grade.Id">
+                            @grade.Name
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <!-- Class -->
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Class</label>
+
+                <select id="ClassId"
+                        class="form-select"
+                        disabled>
+
+                    <option value="">-- Select Class --</option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <!-- Attendance Form -->
+        <form asp-action="Save"
+              method="post"
+              id="attendanceForm">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="Date"
+                   id="AttendanceDateHidden" />
+
+            <input type="hidden"
+                   name="ClassId"
+                   id="ClassIdHidden" />
+
+            <!-- Students -->
+            <div id="StudentsContainer" class="mt-4">
+            </div>
+
+        </form>
+
+        <!-- Success Message -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success mt-3">
+                @TempData["Success"]
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        // Elements
+        const gradeDropdown = document.getElementById("GradeId");
+        const classDropdown = document.getElementById("ClassId");
+        const dateInput = document.getElementById("AttendanceDate");
+
+        const studentsContainer =
+            document.getElementById("StudentsContainer");
+
+        const attendanceForm =
+            document.getElementById("attendanceForm");
+
+
+        // When Grade changes, load Classes
+        gradeDropdown.addEventListener("change", function () {
+
+            const gradeId = this.value;
+
+            classDropdown.innerHTML =
+                '<option value="">-- Select Class --</option>';
+
+            classDropdown.disabled = true;
+
+            studentsContainer.innerHTML = "";
+
+            if (!gradeId) {
+                return;
+            }
+
+            fetch(`/Attendance/GetClassesByGrade?gradeId=${gradeId}`)
+
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Could not load classes.");
+                    }
+
+                    //بتقرأ JSON الموجود في الـ Response وتحوله لقيمة JavaScript
+
+                    return response.json();
+
+                })
+
+                .then(classes => {
+
+                    classes.forEach(classItem => {
+
+                        const option = document.createElement("option");
+
+                        option.value = classItem.id;
+                        option.text = classItem.name;
+
+                        classDropdown.appendChild(option);
+
+                    });
+
+                    classDropdown.disabled = false;
+
+                })
+
+                .catch(error => {
+
+                    console.error(error);
+
+                });
+
+        });
+
+
+        // When Class changes, load Students
+        classDropdown.addEventListener("change", loadStudents);
+
+        // When Date changes, reload Students
+        dateInput.addEventListener("change", loadStudents);
+
+
+        // Load Students
+        function loadStudents() {
+
+            const classId = classDropdown.value;
+            const date = dateInput.value;
+
+            studentsContainer.innerHTML = "";
+
+            if (!classId || !date) {
+                return;
+            }
+
+            fetch(`/Attendance/GetStudentsByClass?classId=${classId}&date=${date}`)
+
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Could not load students.");
+                    }
+
+                    return response.json();
+
+                })
+
+                .then(students => {
+
+                    if (students.length === 0) {
+
+                        studentsContainer.innerHTML =
+                            "<p>No students found in this class.</p>";
+
+                        return;
+                    }
+
+
+                    // Update hidden inputs
+                    document.getElementById("AttendanceDateHidden").value = date;
+
+                    document.getElementById("ClassIdHidden").value = classId;
+
+
+                    // Students heading
+                    studentsContainer.innerHTML = `
+                        <h4 class="mb-3">Students Attendance</h4>
+                    `;
+
+
+                    // Display each student
+                    students.forEach((student, index) => {
+
+                        const row = document.createElement("div");
+
+                        row.className = "card p-3 mb-2";
+
+                        row.innerHTML = `
+
+                            <input type="hidden"
+                                   name="Students[${index}].StudentId"
+                                   value="${student.id}">
+
+                            <div class="row align-items-center">
+
+                                <div class="col-md-4 mb-2">
+                                    <strong class="student-name"></strong>
+                                </div>
+
+                                <div class="col-md-8">
+
+                                    <select class="form-select"
+                                            name="Students[${index}].Status"
+                                            required>
+
+                                        <option value="">-- Select Status --</option>
+
+                                        <option value="Present">Present</option>
+
+                                        <option value="Absent">Absent</option>
+
+                                        <option value="Late">Late</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        `;
+
+
+                        // Set student name
+                        row.querySelector(".student-name").textContent =
+                            student.name;
+
+
+                        // Show existing attendance status
+                        const statusDropdown = row.querySelector("select");
+
+                        statusDropdown.value = student.status;
+
+
+                        studentsContainer.appendChild(row);
+
+                    });
+
+
+                    // Save Button
+                    const saveButton = document.createElement("button");
+
+                    saveButton.type = "submit";
+
+                    saveButton.className = "btn btn-primary mt-3";
+
+                    saveButton.textContent = "Save Attendance";
+
+                    studentsContainer.appendChild(saveButton);
+
+                })
+
+                .catch(error => {
+
+                    console.error(error);
+
+                    studentsContainer.innerHTML =
+                        "<p class='text-danger'>Could not load students.</p>";
+
+                });
+
+        }
+
+    </script>
+
+}

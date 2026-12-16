@@ -1,0 +1,159 @@
+﻿
+@model Mini_School.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">School Dashboard</h2>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Students -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Students</h6>
+                    <h2 class="text-primary fw-bold">
+                        @Model.TotalStudents
+                    </h2>
+                    <i class="bi bi-people fs-3 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Classes -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Classes</h6>
+                    <h2 class="text-success fw-bold">
+                        @Model.TotalClasses
+                    </h2>
+                    <i class="bi bi-building fs-3 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Attendance -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Today's Attendance</h6>
+                    <h2 class="text-success fw-bold">
+                        @Model.TodayAttendance
+                    </h2>
+                    <i class="bi bi-person-check fs-3 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Absence -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Today's Absence</h6>
+                    <h2 class="text-danger fw-bold">
+                        @Model.TodayAbsence
+                    </h2>
+                    <i class="bi bi-person-x fs-3 text-danger"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Attendance Chart -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <h5 class="mb-4">Attendance for the Last 7 Days</h5>
+
+            <div style="height: 350px;">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // Get chart data from the ViewModel
+        const labels = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.Last7DaysAttendance.Select(x => x.Date.ToString("dd/MM"))
+            )
+        );
+
+        const presentData = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.Last7DaysAttendance.Select(x => x.Present)
+            )
+        );
+
+        const absentData = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.Last7DaysAttendance.Select(x => x.Absent)
+            )
+        );
+
+        const lateData = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.Last7DaysAttendance.Select(x => x.Late)
+            )
+        );
+
+        // Create the chart
+        const ctx = document.getElementById("attendanceChart");
+
+        new Chart(ctx, {
+            type: "bar",
+
+            data: {
+                labels: labels,
+
+                datasets: [
+                    {
+                        label: "Present",
+                        data: presentData,
+                        backgroundColor: "#198754"
+                    },
+                    {
+                        label: "Absent",
+                        data: absentData,
+                        backgroundColor: "#dc3545"
+                    },
+                    {
+                        label: "Late",
+                        data: lateData,
+                        backgroundColor: "#ffc107"
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+}

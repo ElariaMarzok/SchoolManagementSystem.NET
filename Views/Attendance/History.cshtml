@@ -1,0 +1,111 @@
+﻿
+@model IEnumerable<Mini_School.Models.Attendance>
+
+@{
+    ViewData["Title"] = "Attendance History";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Attendance History</h2>
+
+    <div class="card shadow-sm p-4">
+
+        <!-- Student Selection -->
+        <form asp-action="History" method="get">
+
+            <div class="row align-items-end">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Select Student</label>
+
+                    <select name="studentId" class="form-select">
+
+                        <option value="">-- Select Student --</option>
+
+                        @foreach (var student in ViewBag.Students)
+                        {
+                            <option value="@student.Id"
+                                    selected="@(ViewBag.SelectedStudentId == student.Id)">
+                                @student.Name
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <button type="submit" class="btn btn-primary">
+                        View History
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <hr />
+
+        <!-- Attendance Records -->
+
+        @if (ViewBag.SelectedStudentId != null)
+        {
+            @if (Model.Any())
+            {
+                <h4 class="mb-3">Attendance Records</h4>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var record in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @record.Date.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @record.Status
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    No attendance records found for this student.
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">
+                Please select a student to view attendance history.
+            </p>
+        }
+
+    </div>
+
+</div>

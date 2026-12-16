@@ -46,7 +46,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<IGradeRepository , GradeRepository>();
 builder.Services.AddScoped<IClassRepository , ClassRepository>();
 builder.Services.AddScoped<IStudentRepository , StudentRepository>();
-
+builder.Services.AddScoped<IAttendanceRepository, AttendanceRepository>();
 
 var app = builder.Build();
 
