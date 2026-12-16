@@ -1,13 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Mini_School.Interfaces;
 using Mini_School.Models;
 using Mini_School.Models.Enums;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Mini_School.ViewModels;
 
 
 namespace Mini_School.Controllers
 {
+    [Authorize(Roles = "Admin,Teacher")]
     public class AttendanceController : Controller
     {
         private readonly IAttendanceRepository _attendanceRepository;

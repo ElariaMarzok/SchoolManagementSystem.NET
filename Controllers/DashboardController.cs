@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Mini_School.Interfaces;
 using Mini_School.Models.Enums;
@@ -6,6 +7,7 @@ using Mini_School.ViewModels;
 
 namespace Mini_School.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class DashboardController : Controller
     {
         private readonly IStudentRepository _studentRepository;

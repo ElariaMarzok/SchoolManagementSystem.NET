@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Mini_School.Interfaces;
 using Mini_School.Models;
 
 namespace Mini_School.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class GradeController : Controller
     {
        // private readonly IGenaricRepo<Grade> _genaricRepo;

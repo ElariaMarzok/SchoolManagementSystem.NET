@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Mini_School.Interfaces;
@@ -8,6 +9,7 @@ using System.Runtime.CompilerServices;
 
 namespace Mini_School.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ClassController : Controller
     {
         private readonly IClassRepository _classRepository;
