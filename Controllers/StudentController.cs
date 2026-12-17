@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using Mini_School.Interfaces;
 using Mini_School.Models;
 using Mini_School.Models.Enums;
@@ -21,10 +22,36 @@ namespace Mini_School.Controllers
             _classRepository = classRepository;
         }
 
-        public IActionResult Index()
+        public IActionResult Index(string Name, string StudentCode , string ParentName)
         {
-            var Students = _studentRepository.GetAll();
-            return View(Students);
+            // Keep the search inputs 
+            ViewData["CurrentName"] = Name;
+            ViewData["CurrentCode"] = StudentCode;
+            ViewData["CurrentParent"] = ParentName;
+
+            // Start with an IQueryable to build the query dynamically
+            var students = _studentRepository.GetAll();
+
+            if (!string.IsNullOrWhiteSpace(Name))
+            {
+                students = students.Where(s => s.Name.Contains(Name));
+            }
+
+            if (!string.IsNullOrWhiteSpace(StudentCode))
+            {
+                students = students.Where(s => s.StudentCode.Contains(StudentCode));
+            }
+
+            if (!string.IsNullOrWhiteSpace(ParentName))
+            {
+                students = students.Where(s => s.ParentName.Contains(ParentName));
+            }
+
+            return View(students.ToList());
+        
+
+        //var Students = _studentRepository.GetAll();
+        //    return View(Students);
         }
 
 
@@ -158,7 +185,8 @@ namespace Mini_School.Controllers
 
             LoadStudentDropdowns(gradeId, student.ClassId, student.Gender);
 
-            return View(student);
+            //return View(student);
+            return PartialView("_UpdateStudentPartial", student);
         }
 
         [HttpPost]
@@ -182,12 +210,14 @@ namespace Mini_School.Controllers
             {
                 _studentRepository.Update(student);
 
-                return RedirectToAction(nameof(Index));
+                //return RedirectToAction(nameof(Index));
+                return Json(new { success = true });
             }
 
-            LoadStudentDropdowns(gradeId, student.ClassId);
+            LoadStudentDropdowns(gradeId, student.ClassId , student.Gender);
 
-            return View(student);
+            //return View(student);
+            return PartialView("_UpdateStudentPartial", student);
         }
 
         private void LoadStudentDropdowns(

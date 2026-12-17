@@ -73,6 +73,7 @@
             <h5 class="mb-4">Attendance for the Last 7 Days</h5>
 
             <div style="height: 350px;">
+                @* ده عنصر HTML بنستخدمه للرسم، ومكتبة Chart.js هترسم جواه الـ Chart. *@
                 <canvas id="attendanceChart"></canvas>
             </div>
 
@@ -82,13 +83,14 @@
 </div>
 
 @section Scripts {
-
+    @* //مكتبه بحملها علشان ارسم الرسم البياني  *@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
 
         // Get chart data from the ViewModel
         const labels = @Html.Raw(
+            // JsonSerializer.Serialize بتحول البيانات ل JSON
             System.Text.Json.JsonSerializer.Serialize(
                 Model.Last7DaysAttendance.Select(x => x.Date.ToString("dd/MM"))
             )
@@ -119,8 +121,10 @@
             type: "bar",
 
             data: {
+                //التواريخ الي هتظهر تحت الاعمده 
                 labels: labels,
 
+                //دي بقي البيانات الي هتظهر ف الرسمه 
                 datasets: [
                     {
                         label: "Present",

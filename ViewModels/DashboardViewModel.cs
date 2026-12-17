@@ -16,7 +16,7 @@ namespace Mini_School.ViewModels
         public List<AttendanceChartViewModel> Last7DaysAttendance { get; set; } = new();
     }
 
-    //data about only oe day 
+    //data about only one day 
     public class AttendanceChartViewModel
     {
         public DateOnly Date { get; set; }

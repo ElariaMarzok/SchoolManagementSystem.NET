@@ -17,7 +17,6 @@ namespace Mini_School.Controllers
         }
 
 
-
         public IActionResult Index()
         {
             var grade = _gradeRepo.GetAll(); 
@@ -101,3 +100,4 @@ namespace Mini_School.Controllers
 
     }
 }
+
