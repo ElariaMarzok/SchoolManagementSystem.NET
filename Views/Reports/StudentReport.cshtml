@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewData["Title"] = "Student Report";
+
+    var reportUrl = Url.Action("PreviewStudentReport", "Reports", new
+    {
+        Name = ViewBag.Name,
+        StudentCode = ViewBag.StudentCode,
+        ParentName = ViewBag.ParentName
+    });
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="school-page-header d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>Student Report</h2>
+            <p class="text-muted mb-0">
+                Preview student information before downloading.
+            </p>
+        </div>
+
+        <a asp-controller="Student"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Students
+        </a>
+
+    </div>
+
+    <!-- Download Buttons -->
+    <div class="school-card p-3 mb-3">
+
+        <h5 class="mb-3">Download Report</h5>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a asp-action="DownloadStudentReport"
+               asp-route-Name="@ViewBag.Name"
+               asp-route-StudentCode="@ViewBag.StudentCode"
+               asp-route-ParentName="@ViewBag.ParentName"
+               asp-route-format="PDF"
+               class="btn btn-danger">
+                Download PDF
+            </a>
+
+            <a asp-action="DownloadStudentReport"
+               asp-route-Name="@ViewBag.Name"
+               asp-route-StudentCode="@ViewBag.StudentCode"
+               asp-route-ParentName="@ViewBag.ParentName"
+               asp-route-format="EXCEL"
+               class="btn btn-success">
+                Download Excel
+            </a>
+
+            <a asp-action="DownloadStudentReport"
+               asp-route-Name="@ViewBag.Name"
+               asp-route-StudentCode="@ViewBag.StudentCode"
+               asp-route-ParentName="@ViewBag.ParentName"
+               asp-route-format="WORD"
+               class="btn btn-primary">
+                Download Word
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Report Preview -->
+    <div class="school-card p-2">
+
+        <h5 class="p-3 mb-0">Report Preview</h5>
+
+        <iframe src="@reportUrl"
+                width="100%"
+                height="800"
+                style="border: none;">
+        </iframe>
+
+    </div>
+
+</div>

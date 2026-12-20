@@ -6,5 +6,8 @@ namespace Mini_School.Interfaces
     {
         //bring the student who at this class
         IEnumerable<Student> GetByClassId(int classId);
+
+        //for Report 
+        IEnumerable<Student> GetAllWithClassAndGrade();
     }
 }

@@ -42,6 +42,22 @@
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h5 class="school-section-title">All Student</h5>
 
+            <a asp-controller="Reports"
+               asp-action="StudentReport"
+               asp-route-Name="@ViewData["CurrentName"]"
+               asp-route-StudentCode="@ViewData["CurrentCode"]"
+               asp-route-ParentName="@ViewData["CurrentParent"]"
+               target="_blank"
+               class="btn btn-success">
+               Student Report
+           </a>
+
+           <div class="mb-3">
+
+
+</div>
+
+
             <a asp-action="Create" class="btn btn-school">
                 <i class="bi bi-plus-circle"></i>
                 Add New Student
